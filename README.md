@@ -1,35 +1,27 @@
-WEIGHT SLIP - ONLINE ACTIVATION
+WEIGHT SLIP - GITHUB ACCOUNT ACTIVATION
 
 One-time setup (administrator only)
-1. Make https://github.com/MrWorldWide3355/WeightSlip a public repository with a main branch.
-   Only signed activation files should be uploaded to its licenses folder.
-2. Build and run LicenseIssuer\LicenseIssuer.csproj on the administrator's computer.
-3. Enter a private-key password of at least 12 characters, then click Create key.
-   Save the encrypted private key outside the WeightSlip project and customer installation.
-   Keep a safe backup of both the private key file and password; never upload or share either.
-   Never name the private key ActivationPublicKey.pem.
-4. Click Export public key. Save it as ActivationPublicKey.pem alongside WeightSlip.csproj.
-   Do not overwrite the private key. The build rejects files containing private-key material.
-   Rebuild WeightSlip.csproj and distribute the rebuilt application. The customer application
-   cannot start before the public key is configured and embedded.
-5. Keep using the same private key for future customers and renewals. A different private key
-   requires a new application build and invalidates existing activation keys in that new build.
+1. Keep https://github.com/MrWorldWide3355/WeightSlip public with a main branch.
+   Only signed account activation files should be uploaded to the licenses folder.
+2. Build and run LicenseIssuer\LicenseIssuer.csproj.
+3. Create and retain an encrypted private key outside the project and customer installations.
+   Never upload or share the private key or password.
+4. Export the public key as ActivationPublicKey.pem beside WeightSlip.csproj and rebuild the app.
+5. Keep using the same private key for future accounts and renewals.
 
-Activate a customer computer
-1. Run the rebuilt app. Copy its Device ID and send it to the administrator.
-2. In the admin tool, select the encrypted private key and enter its password.
-3. Paste the Device ID, choose the expiry date, and click Generate activation key.
-4. Click Save for GitHub. Upload the resulting DEVICEID.txt file into the repository's
-   licenses folder on the main branch. Do not upload the private key or its password.
-5. On the customer computer, connect to the internet and click Activate Online. GitHub may
-   take a few minutes to serve a newly uploaded file. The signed key is verified and saved.
-6. After activation, the application works offline until the expiry date, inclusive. For renewal,
-   replace that device's file on GitHub with a newly generated key and activate online again.
+Activate a GitHub account
+1. Run the app and sign in with GitHub using the device login displayed by the app.
+2. In the admin tool, enter the customer's GitHub username and click Resolve Account ID.
+3. Select the expiry date and click Generate activation key.
+4. Upload the generated ACCOUNTID.txt file into the repository's licenses folder on main.
+5. The account can activate the app on multiple computers. The signed key is tied to the
+   GitHub numeric account ID, not to a Windows installation.
+6. GitHub account login is required for activation. The app checks the public license every
+   startup and every five minutes while open.
 
 Important
-- The public repository exposes device identifiers, signed keys, and expiry dates.
-- The key is tied to the Windows installation; reinstalling Windows may require a new key.
-- Existing saved keys stay valid until expiry, even if deleted from GitHub. Revocation is not immediate.
-- Expiry uses the local system date; changing the clock can affect enforcement.
+- Public license files expose GitHub account IDs, signed keys, and expiry dates.
+- Deleting or replacing an account's file is used for revocation or renewal.
+- Revocation is not immediate for an already running app.
 - Offline use cannot prevent a determined user from modifying the executable.
-- Never distribute the admin private key, its password, or the admin tool to customers.
+- Never distribute the admin private key, password, or admin tool to customers.
